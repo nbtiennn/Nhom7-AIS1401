@@ -264,7 +264,7 @@ Nhóm gồm 3 thành viên. Tên thành viên và tỷ lệ đóng góp sẽ đ�
 
 | Thành viên | Phần việc chính | Công việc cụ thể | Minh chứng |
 |---|---|---|---|
-| Thành viên 1 – [Họ tên] | Thu thập và tiền xử lý dữ liệu | Tìm hiểu dữ liệu, kiểm tra chất lượng, xử lý dữ liệu thiếu/trùng/lỗi, tạo biến mới | Notebook và phần mô tả tiền xử lý |
+| Thành viên 1 – Nguyễn Thuỳ Dương | Thu thập và tiền xử lý dữ liệu | Tìm hiểu dữ liệu, kiểm tra chất lượng, xử lý dữ liệu thiếu/trùng/lỗi, tạo biến mới | Notebook và phần mô tả tiền xử lý |
 | Thành viên 2 – [Họ tên] | Phân tích dữ liệu | Xây dựng câu hỏi, thực hiện lọc, nhóm, tổng hợp, pivot và diễn giải kết quả | Notebook và bảng kết quả |
 | Thành viên 3 – [Họ tên] | Trực quan hóa và báo cáo | Thiết kế biểu đồ, tổng hợp phát hiện, soạn báo cáo và slide | Hình ảnh biểu đồ, báo cáo và slide |
 | Cả nhóm | Kiểm thử và thuyết trình | Rà soát mã, kiểm tra kết quả, thống nhất kết luận và chuẩn bị thuyết trình | Lịch sử commit và nội dung thuyết trình |
