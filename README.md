@@ -36,30 +36,28 @@ CSV được dùng có 119.390 dòng và 32 cột ban đầu. Dữ liệu gồm 
 
 ## 3. Cấu trúc repository
 
-Cấu trúc đề xuất khi đưa sản phẩm vào GitHub
-
 ```text
 Nhom7-AIS1401/
 ├── README.md
 ├── requirements.txt
 ├── data/
-│   └── hotel_bookings.csv
+│   └── hotel_bookings.csv          # Tải theo hướng dẫn
 ├── notebooks/
-│   └── Hotel_Booking_Analysis.ipynb
-├── outputs/
-│   └── hotel_bookings_clean.csv
-├── powerbi/
-│   └── Hotel_Booking_Dashboard.pbix
-└── reports/
-    ├── Bao_cao_phan_tich.pdf
-    └── Slide_thuyet_trinh.pptx
+│   ├── 01_TV1_Tien_xu_ly.ipynb
+│   ├── 02_TV2_Phan_tich.ipynb
+│   └── 03_TV3_Truc_quan_hoa_va_bao_cao.ipynb
+├── outputs/                       # Sinh khi chạy notebook
+│   ├── hotel_bookings_clean.csv
+│   ├── summary_tables/
+│   ├── charts/
+│   └── Bao_cao_tom_tat.md
+└── powerbi/
+    └── Hotel_Booking_Dashboard.pbix # Khi nhóm hoàn thiện Power BI
 ```
 
-Notebook có thể đọc CSV ở cùng thư mục, ở `data/` khi chạy từ thư mục gốc, hoặc ở `../data/` khi chạy từ `notebooks/`. Các tệp Power BI, báo cáo và slide là sản phẩm nhóm cần hoàn thiện và đưa vào repository khi có. Nếu không lưu CSV gốc trên GitHub, cung cấp liên kết tải và hướng dẫn đặt tệp như mục 4.
+Notebook `Hotel_Booking_Analysis.ipynb` là bản phân tích liền mạch trước khi chia việc. Quy trình hiện tại sử dụng ba notebook TV1 → TV2 → TV3.
 
 ## 4. Cài đặt và chạy Python
-
-1. Tải repository từ [GitHub](https://github.com/nbtiennn/Nhom7-AIS1401).
 
 ```bash
 git clone https://github.com/nbtiennn/Nhom7-AIS1401.git
@@ -67,30 +65,20 @@ cd Nhom7-AIS1401
 python -m venv .venv
 ```
 
-2. Kích hoạt môi trường.
+Kích hoạt môi trường trên macOS/Linux bằng `source .venv/bin/activate` hoặc trên Windows PowerShell bằng `.venv\Scripts\Activate.ps1`.
 
 ```bash
-# macOS/Linux
-source .venv/bin/activate
-# Windows PowerShell
-.venv\Scripts\Activate.ps1
-```
-
-3. Cài thư viện.
-
-```bash
-python -m pip install pandas numpy matplotlib seaborn jupyter
-```
-
-4. Tải `hotel_bookings.csv` từ nguồn ở mục 2 và đặt trong `data/`. Mở Jupyter.
-
-```bash
+python -m pip install -r requirements.txt
 jupyter notebook
 ```
 
-5. Mở `notebooks/Hotel_Booking_Analysis.ipynb`, chọn Run All. Nếu notebook và CSV đang nằm cùng thư mục, có thể chạy trực tiếp tại đó.
+Tải `hotel_bookings.csv` từ nguồn ở mục 2, đặt trong `data/` hoặc thư mục gốc. Mở và chọn Run All lần lượt theo thứ tự
 
-Notebook xuất `hotel_bookings_clean.csv` vào `outputs/` khi chạy theo cấu trúc trên. Khi chạy với CSV nằm cạnh notebook, tệp xuất cũng nằm cạnh notebook. Dùng tệp đã xuất làm nguồn cho Power BI.
+1. **TV1** đọc, kiểm tra, tạo biến và xuất `outputs/hotel_bookings_clean.csv`.
+2. **TV2** đọc CSV đã xử lý, trả lời 10 câu hỏi bằng Pandas, kiểm tra tổng và xuất các bảng vào `outputs/summary_tables/`.
+3. **TV3** đọc các bảng của TV2, xuất 10 biểu đồ vào `outputs/charts/` và báo cáo tóm tắt.
+
+Có thể mở Jupyter từ thư mục gốc hoặc `notebooks/`. Khi thay dữ liệu, chạy lại theo thứ tự trên. CSV và kết quả sinh ra có thể dùng tiếp trong Power BI.
 
 ## 5. Quy trình xử lý dữ liệu
 
