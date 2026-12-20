@@ -110,35 +110,36 @@ Notebook xuất `hotel_bookings_clean.csv` vào `outputs/` khi chạy theo cấu
 | lead_time_group | Chia khoảng ngày đặt trước bằng pd.cut() |
 | guest_type | Mới hoặc Quay lại theo is_repeated_guest |
 | has_children | children + babies > 0 |
+| previous_cancel_group | Từng hủy nếu previous_cancellations > 0, còn lại chưa ghi nhận hủy |
 
 Sau xử lý vẫn có 119.390 dòng. Quy ước mùa theo Bắc bán cầu. Số lượt theo tháng/mùa được gộp qua các năm và chưa chuẩn hóa theo thời gian quan sát.
 
 ## 6. Câu hỏi nghiên cứu
 
-| STT | Câu hỏi | Phương pháp |
-|---:|---|---|
-| 1 | City Hotel và Resort Hotel có bao nhiêu lượt đặt? | value_counts, size |
-| 2 | Tỷ lệ hủy chung là bao nhiêu? | mean, value_counts |
-| 3 | Tỷ lệ hủy khác nhau giữa hai loại khách sạn thế nào? | groupby, agg |
-| 4 | Tháng nào có số lượt cao và thấp nhất? | groupby, sort_values |
-| 5 | Nhu cầu phân bố theo mùa ra sao? | map, groupby |
-| 6 | Tỷ lệ hủy thay đổi theo thời gian đặt trước thế nào? | cut, groupby |
-| 7 | Số đêm dự kiến khác nhau giữa hai loại khách sạn không? | describe, value_counts, groupby |
-| 8 | Tỷ lệ hủy thay đổi theo kênh phân phối thế nào? | groupby, pivot_table |
-| 9 | Lượt đặt có trẻ em/trẻ sơ sinh khác nhóm còn lại thế nào? | loc, query, groupby, crosstab |
-| 10 | Khách quay lại và khách mới có tỷ lệ hủy khác nhau không? | groupby, agg |
+| STT | Câu hỏi | Phương pháp | Biểu đồ |
+|---:|---|---|---|
+| 1 | Nhu cầu đặt phòng của City Hotel và Resort Hotel biến động theo tháng, năm và mùa thế nào? | Grouper, groupby, size | Đường |
+| 2 | Mối liên hệ giữa thời gian đặt trước và tỷ lệ hủy có khác nhau giữa hai khách sạn không? | cut, groupby, pivot | Cột nhóm |
+| 3 | Tỷ lệ hủy thay đổi thế nào theo loại đặt cọc tại từng khách sạn? | groupby, pivot | Heatmap |
+| 4 | Kênh nào đóng góp nhiều lượt hủy nhất và tỷ lệ hủy có tương xứng với quy mô đặt phòng? | agg, sum, mean | Cột so sánh tỷ trọng |
+| 5 | Phân khúc thị trường nào có nhiều lượt đặt nhất và phân khúc nào có tỷ lệ hủy thấp nhất? | groupby, agg, sort_values | Scatter |
+| 6 | ADR biến động theo mùa và loại khách sạn thế nào? | loc, groupby, median | Đường |
+| 7 | Bao nhiêu đêm dự kiến gắn với lượt đặt bị hủy và khách sạn nào có tỷ trọng cao hơn? | groupby, sum, unstack | Cột chồng |
+| 8 | Khách mới và quay lại có tỷ lệ hủy khác nhau thế nào khi xét lịch sử hủy? | where, groupby, pivot | Heatmap |
+| 9 | Lượt đặt có trẻ em/trẻ sơ sinh khác nhóm còn lại về số đêm và loại phòng dự kiến thế nào? | groupby, crosstab | Cột chồng |
+| 10 | Tỷ lệ hủy thay đổi ra sao theo số yêu cầu đặc biệt? | groupby, size, mean | Cột |
 
-Notebook có mã, bảng kết quả và nhận xét cho từng câu, cùng các biểu đồ minh họa. Các biểu đồ gồm số lượt theo khách sạn, số lượt theo tháng, tỷ lệ hủy theo khách sạn, phân bố thời gian đặt trước, tỷ lệ hủy theo nhóm đặt trước, phân bố số đêm và heatmap theo kênh.
+Notebook có mã, bảng kết quả, biểu đồ và nhận xét cho từng câu. Tỷ lệ hủy được tính bằng số lượt hủy chia tổng lượt trong nhóm.
 
 ## 7. Kết quả nổi bật
 
-- City Hotel có 79.330 lượt, Resort Hotel có 40.060 lượt. Tỷ lệ hủy chung khoảng 37,04%.
-- Tỷ lệ hủy City Hotel khoảng 41,73%, Resort Hotel khoảng 27,76%. Có thể ưu tiên theo dõi tình trạng hủy theo tuần ở City Hotel.
-- Kênh TA/TO có tỷ lệ hủy khoảng 41,03%, Direct khoảng 17,46%. Có thể thử phối hợp xác nhận đặt phòng với đại lý và theo dõi hiệu quả.
-- Tháng 8 có 13.877 lượt, tháng 1 có 5.929 lượt. Có thể tham khảo xu hướng này khi lập kế hoạch nhân sự, đồng thời xem xét số năm quan sát khác nhau.
-- Nhóm đặt trước 0–7 ngày có tỷ lệ hủy khoảng 9,63%, nhóm trên 365 ngày khoảng 67,66%. Có thể thử nhắc xác nhận theo thời gian đặt trước và đo kết quả.
+- City Hotel có 79.330 lượt, Resort Hotel có 40.060 lượt. Tỷ lệ hủy chung là 37,04%.
+- Kênh TA/TO có 97.870 lượt đặt và 40.152 lượt hủy, tương ứng tỷ lệ hủy 41,03%. Direct có tỷ lệ hủy 17,46%.
+- Online TA là phân khúc có nhiều lượt nhất với 56.477 lượt. Trong các phân khúc có ít nhất 1.000 lượt, Direct có tỷ lệ hủy thấp nhất, khoảng 15,34%.
+- City Hotel có 101.103 đêm dự kiến gắn với lượt hủy, Resort Hotel có 53.114 đêm. Chưa thể xác định số đêm thực sự mất vì phòng có thể được bán lại.
+- Nhóm không có yêu cầu đặc biệt có tỷ lệ hủy 47,72%, nhóm có một yêu cầu là 22,02%. Có thể khảo sát thêm đặc điểm khách trước khi áp dụng biện pháp xác nhận.
 
-Các đề xuất cần được kiểm chứng trong thực tế. Dữ liệu chỉ phản ánh hai khách sạn trong giai đoạn thu thập, chưa cho biết công suất phòng hay các yếu tố gây nhiễu. Số đêm là số đêm dự kiến của lượt đặt.
+Có thể theo dõi nhu cầu theo mùa để lập kế hoạch nhân sự, theo dõi tỷ lệ hủy theo kênh và thời gian đặt trước, đồng thời kiểm tra các nhóm có tỷ lệ hủy cao. Các đề xuất cần được kiểm chứng. Dữ liệu chỉ phản ánh hai khách sạn trong giai đoạn thu thập, chưa cho biết công suất phòng hay tất cả yếu tố gây nhiễu. ADR âm được loại riêng khỏi câu phân tích giá. Với câu 5, ngưỡng 1.000 lượt giúp hạn chế diễn giải nhóm rất nhỏ.
 
 ## 8. Power BI
 
@@ -232,27 +233,55 @@ SWITCH(Bookings[lead_time_group],
 
 ### 8.4. Thiết kế dashboard
 
-**Trang 1 – Tổng quan**
+Tạo thêm các measure sau bằng **New measure** để đối chiếu câu 4, 6 và 7.
 
-| Visual | Trường/measure |
+```dax
+Đêm dự kiến = SUM(Bookings[total_nights])
+```
+
+```dax
+Đêm gắn với lượt hủy =
+CALCULATE([Đêm dự kiến], Bookings[is_canceled] = 1)
+```
+
+```dax
+Tỷ trọng đêm hủy = DIVIDE([Đêm gắn với lượt hủy], [Đêm dự kiến], 0)
+```
+
+```dax
+ADR trung vị = CALCULATE(MEDIAN(Bookings[adr]), Bookings[adr] >= 0)
+```
+
+Định dạng Tỷ trọng đêm hủy và Tỷ lệ hủy thành Percentage. Với câu 8, cột `previous_cancel_group` trong CSV phân biệt từng hủy và chưa ghi nhận hủy. Với câu 9, dùng `reserved_room_type` cho loại phòng dự kiến.
+
+**Trang 1 – Tổng quan kinh doanh**
+
+| Visual | Trường và measure |
 |---|---|
-| Card | Số lượt đặt, Số lượt hủy, Tỷ lệ hủy, Số đêm TB |
-| Column chart | Trục hotel, giá trị Số lượt đặt |
-| Line chart | Năm/tháng từ Calendar, giá trị Số lượt đặt |
-| Bar chart | Trục distribution_channel, giá trị Tỷ lệ hủy |
-| Slicer | hotel, năm, tháng, season |
+| Card | Số lượt đặt, Số lượt hủy, Tỷ lệ hủy |
+| Line chart | Ngày đến theo tháng và năm, Số lượt đặt |
+| Line chart | season, ADR trung vị, chú giải hotel |
+| Scatter chart | market_segment làm nhóm, Số lượt đặt và Tỷ lệ hủy |
 
-**Trang 2 – Hành vi đặt phòng**
+**Trang 2 – Hủy phòng**
 
-| Visual | Trường/measure |
+| Visual | Trường và measure |
 |---|---|
-| Column chart | lead_time_group, Tỷ lệ hủy |
-| Matrix | Hàng distribution_channel, cột hotel, giá trị Tỷ lệ hủy |
-| Bar chart | guest_type, Tỷ lệ hủy |
-| Bar chart | has_children, Số lượt đặt hoặc Số đêm TB |
-| Slicer | hotel, season, guest_type |
+| Clustered column | lead_time_group, Tỷ lệ hủy, chú giải hotel |
+| Matrix có màu nền | deposit_type theo hotel, Tỷ lệ hủy |
+| Bar chart | distribution_channel, Số lượt hủy và Số lượt đặt |
+| Stacked column | hotel, total_nights tổng hợp theo is_canceled |
 
-Bật conditional formatting cho Matrix để tạo heatmap. Dùng nhãn và đơn vị rõ ràng. Với nhóm ít lượt như Undefined, hiển thị thêm số lượt để tránh diễn giải quá mức. Kiểm tra **Edit interactions** để bộ lọc tác động đúng biểu đồ. Có thể thêm nút đặt lại bộ lọc bằng bookmark.
+**Trang 3 – Hành vi khách**
+
+| Visual | Trường và measure |
+|---|---|
+| Matrix có màu nền | guest_type theo previous_cancel_group, Tỷ lệ hủy |
+| Matrix | has_children theo reserved_room_type, Số lượt đặt |
+| Column chart | has_children, Số đêm TB |
+| Column chart | total_of_special_requests, Tỷ lệ hủy |
+
+Thêm **Slicer** cho hotel, arrival_date và season. Dùng **Edit interactions** để kiểm tra bộ lọc. Sắp xếp mùa theo thứ tự muốn trình bày và nhóm thời gian đặt trước theo mục 8.3. Khi so sánh nhóm ít lượt, hiển thị thêm Số lượt đặt. Số đêm của lượt hủy là số đêm dự kiến, chưa cho biết phòng có được bán lại hay không.
 
 ### 8.5. Kiểm tra và bàn giao
 
