@@ -43,19 +43,17 @@ Nhom7-AIS1401/
 ├── data/
 │   └── hotel_bookings.csv
 ├── notebooks/
-│   ├── thu_thap_va_tien_xu_ly.ipynb
-│   ├── Phan_tich.ipynb
-│   └── Hotel_Booking_Analysis.ipynb  # Bản phân tích liền mạch trước đây
+│   ├── A53829_Thu_thap_va_tien_xu_ly.ipynb
+│   ├── A53556_Phan_tich.ipynb
+│   └── A55019_Truc_quan_hoa.ipynb
 ├── outputs/
 │   ├── hotel_bookings_cleaned.csv  # CSV đã xử lý đã có trong kho
-│   ├── hotel_bookings_clean.csv   # Có thể dùng nếu đã tạo
-│   ├── summary_tables/            # Sinh khi chạy Phan_tich
-│   └── charts/                    # 10 biểu đồ PNG
+│   ├── summary_tables/
+│   └── biểu đồ/
 └── powerbi/
     └── Hotel_Booking_Dashboard.pbix # Khi nhóm hoàn thiện Power BI
 ```
 
-Bộ 10 câu hỏi hiện tại nằm trong `notebooks/Phan_tich.ipynb`. Notebook liền mạch `Hotel_Booking_Analysis.ipynb` là bản trước đây. Notebook phân tích hiện tạo bảng và biểu đồ trực tiếp.
 
 ## 4. Cài đặt và chạy Python
 
@@ -75,7 +73,7 @@ jupyter notebook
 Tải `hotel_bookings.csv` từ nguồn ở mục 2 nếu chưa có và đặt trong `data/`. Chạy các notebook theo thứ tự
 
 1. **Tiền xử lý** chạy `notebooks/thu_thap_va_tien_xu_ly.ipynb` để kiểm tra và xuất CSV đã xử lý. Vị trí xuất phụ thuộc thư mục chạy notebook.
-2. **Phân tích** chạy `notebooks/Phan_tich.ipynb` để trả lời 10 câu, kiểm tra tổng, xuất bảng vào `outputs/summary_tables/` và hình vào `outputs/charts/`.
+2. **Phân tích** chạy `notebooks/Phan_tich.ipynb` để trả lời 10 câu, kiểm tra tổng, xuất bảng vào `outputs/summary_tables/`.
 3. Nếu đã có CSV đã xử lý, có thể chạy thẳng notebook phân tích. Notebook tìm các tên và vị trí CSV được liệt kê trong ô nạp dữ liệu. Khi chưa có CSV đã xử lý, notebook có thể đọc `data/hotel_bookings.csv`.
 
 Có thể mở Jupyter từ thư mục gốc hoặc `notebooks/`. Khi thay dữ liệu, chạy lại các bước theo thứ tự. CSV và kết quả có thể dùng tiếp trong Power BI.
