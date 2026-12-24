@@ -21,18 +21,18 @@ Phân tích mang tính mô tả. Các mối liên hệ quan sát được chưa 
 
 CSV được dùng có 119.390 dòng và 32 cột ban đầu. Dữ liệu gồm City Hotel và Resort Hotel, với ngày dự kiến đến trong giai đoạn 2015–2017.
 
-| Thuộc tính | Ý nghĩa |
-|---|---|
-| hotel | Loại khách sạn |
-| is_canceled | 1 nếu lượt đặt bị hủy, 0 nếu không |
-| lead_time | Số ngày từ lúc đặt đến ngày dự kiến đến |
-| arrival_date_year, arrival_date_month, arrival_date_day_of_month | Ngày dự kiến đến |
-| stays_in_weekend_nights, stays_in_week_nights | Số đêm dự kiến cuối tuần và trong tuần |
-| adults, children, babies | Số người lớn, trẻ em, trẻ sơ sinh |
-| distribution_channel, market_segment | Kênh phân phối và phân khúc thị trường |
-| is_repeated_guest | 1 nếu được ghi nhận là khách quay lại |
-| country, agent, company | Quốc gia và mã định danh đại lý, công ty |
-| adr | Giá phòng bình quân theo đêm theo dữ liệu nguồn |
+| Thuộc tính                                                       | Ý nghĩa                                         |
+| ---------------------------------------------------------------- | ----------------------------------------------- |
+| hotel                                                            | Loại khách sạn                                  |
+| is_canceled                                                      | 1 nếu lượt đặt bị hủy, 0 nếu không              |
+| lead_time                                                        | Số ngày từ lúc đặt đến ngày dự kiến đến         |
+| arrival_date_year, arrival_date_month, arrival_date_day_of_month | Ngày dự kiến đến                                |
+| stays_in_weekend_nights, stays_in_week_nights                    | Số đêm dự kiến cuối tuần và trong tuần          |
+| adults, children, babies                                         | Số người lớn, trẻ em, trẻ sơ sinh               |
+| distribution_channel, market_segment                             | Kênh phân phối và phân khúc thị trường          |
+| is_repeated_guest                                                | 1 nếu được ghi nhận là khách quay lại           |
+| country, agent, company                                          | Quốc gia và mã định danh đại lý, công ty        |
+| adr                                                              | Giá phòng bình quân theo đêm theo dữ liệu nguồn |
 
 ## 3. Cấu trúc repository
 
@@ -88,34 +88,34 @@ Có thể mở Jupyter từ thư mục gốc hoặc `notebooks/`. Khi thay dữ 
 4. Kiểm tra ngày không hợp lệ, số khách/đêm âm, số khách hoặc số đêm bằng 0, ADR âm và trạng thái hủy. Các dòng có dấu hiệu bất thường được thống kê để xem xét, không tự động xóa chỉ vì giá trị cực đoan.
 5. Tạo biến mới bằng Pandas và xuất CSV UTF-8 có BOM để Power BI đọc tiếng Việt.
 
-| Biến dẫn xuất | Cách tính |
-|---|---|
-| total_nights | stays_in_weekend_nights + stays_in_week_nights |
-| total_guests | adults + children + babies |
-| arrival_date | Ghép năm, tháng, ngày dự kiến đến |
-| arrival_month_num | Ánh xạ tên tháng thành số 1–12 |
-| season | Đông (12–2), Xuân (3–5), Hạ (6–8), Thu (9–11) |
-| lead_time_group | Chia khoảng ngày đặt trước bằng pd.cut() |
-| guest_type | Mới hoặc Quay lại theo is_repeated_guest |
-| is_family | 1 nếu children hoặc babies lớn hơn 0 |
+| Biến dẫn xuất         | Cách tính                                                          |
+| --------------------- | ------------------------------------------------------------------ |
+| total_nights          | stays_in_weekend_nights + stays_in_week_nights                     |
+| total_guests          | adults + children + babies                                         |
+| arrival_date          | Ghép năm, tháng, ngày dự kiến đến                                  |
+| arrival_month_num     | Ánh xạ tên tháng thành số 1–12                                     |
+| season                | Đông (12–2), Xuân (3–5), Hạ (6–8), Thu (9–11)                      |
+| lead_time_group       | Chia khoảng ngày đặt trước bằng pd.cut()                           |
+| guest_type            | Mới hoặc Quay lại theo is_repeated_guest                           |
+| is_family             | 1 nếu children hoặc babies lớn hơn 0                               |
 | previous_cancel_group | Từng hủy nếu previous_cancellations > 0, còn lại chưa ghi nhận hủy |
 
 Sau xử lý vẫn có 119.390 dòng. Notebook phân tích tạo lại season, lead_time_group, guest_type và previous_cancel_group từ các cột nguồn. Quy ước mùa theo Bắc bán cầu. Câu 1 chia tổng lượt theo mùa cho số tháng lịch được quan sát trong mùa, gồm cả tháng có 0 lượt tại một khách sạn.
 
 ## 6. Câu hỏi nghiên cứu
 
-| STT | Câu hỏi | Phương pháp | Biểu đồ |
-|---:|---|---|---|
-| 1 | Lượt đặt trung bình mỗi tháng và mùa khác nhau thế nào giữa hai khách sạn? | Đếm theo tháng-năm, chia tổng theo mùa cho số tháng quan sát | Đường |
-| 2 | Tỷ lệ hủy thay đổi thế nào theo thời gian đặt trước ở từng khách sạn? | cut, groupby, pivot | Cột nhóm |
-| 3 | Tỷ lệ hủy khác nhau thế nào theo loại đặt cọc ở từng khách sạn? | groupby, pivot, kiểm tra số lượt và số hủy của Non Refund | Heatmap |
-| 4 | Phân khúc nào đóng góp nhiều lượt hủy nhất, có tương xứng với quy mô không? | So tỷ trọng lượt đặt và lượt hủy theo market_segment | Cột so tỷ trọng |
-| 5 | Khách thực đến chủ yếu từ quốc gia nào, cơ cấu hai khách sạn khác nhau ra sao? | Lọc Check-Out không hủy, top 10 chung và tỷ trọng theo khách sạn | Cột ngang top 10 |
-| 6 | ADR biến động thế nào theo mùa và khách sạn? | Lọc ADR không âm, groupby, median | Đường |
-| 7 | ADR và số đêm của lượt không hủy khác nhau thế nào giữa các phân khúc? | Lọc không hủy, thống kê ADR và total_nights theo market_segment | Boxplot |
-| 8 | Khách mới và quay lại hủy khác nhau thế nào khi xét lịch sử hủy? | where, groupby, pivot | Heatmap |
-| 9 | Bao nhiêu đêm dự kiến gắn với lượt hủy ở mỗi khách sạn? | groupby, sum theo hotel và is_canceled | Cột chồng |
-| 10 | Tỷ lệ hủy thay đổi thế nào theo số yêu cầu đặc biệt? | groupby, size, mean | Cột |
+| STT | Câu hỏi                                                                        | Phương pháp                                                      | Biểu đồ          |
+| --: | ------------------------------------------------------------------------------ | ---------------------------------------------------------------- | ---------------- |
+|   1 | Lượt đặt trung bình mỗi tháng và mùa khác nhau thế nào giữa hai khách sạn?     | Đếm theo tháng-năm, chia tổng theo mùa cho số tháng quan sát     | Đường            |
+|   2 | Tỷ lệ hủy thay đổi thế nào theo thời gian đặt trước ở từng khách sạn?          | cut, groupby, pivot                                              | Cột nhóm         |
+|   3 | Tỷ lệ hủy khác nhau thế nào theo loại đặt cọc ở từng khách sạn?                | groupby, pivot, kiểm tra số lượt và số hủy của Non Refund        | Heatmap          |
+|   4 | Phân khúc nào đóng góp nhiều lượt hủy nhất, có tương xứng với quy mô không?    | So tỷ trọng lượt đặt và lượt hủy theo market_segment             | Cột so tỷ trọng  |
+|   5 | Khách thực đến chủ yếu từ quốc gia nào, cơ cấu hai khách sạn khác nhau ra sao? | Lọc Check-Out không hủy, top 10 chung và tỷ trọng theo khách sạn | Cột ngang top 10 |
+|   6 | ADR biến động thế nào theo mùa và khách sạn?                                   | Lọc ADR không âm, groupby, median                                | Đường            |
+|   7 | ADR và số đêm của lượt không hủy khác nhau thế nào giữa các phân khúc?         | Lọc không hủy, thống kê ADR và total_nights theo market_segment  | Boxplot          |
+|   8 | Khách mới và quay lại hủy khác nhau thế nào khi xét lịch sử hủy?               | where, groupby, pivot                                            | Heatmap          |
+|   9 | Bao nhiêu đêm dự kiến gắn với lượt hủy ở mỗi khách sạn?                        | groupby, sum theo hotel và is_canceled                           | Cột chồng        |
+|  10 | Tỷ lệ hủy thay đổi thế nào theo số yêu cầu đặc biệt?                           | groupby, size, mean                                              | Cột              |
 
 Notebook có mã, bảng, biểu đồ và nhận xét cho từng câu. Tỷ lệ hủy bằng số lượt hủy chia tổng lượt trong nhóm. Câu 5 loại quốc gia thiếu khỏi mẫu số và đếm riêng số lượt thiếu. Câu 7 ẩn điểm ngoại lệ trên hình để dễ đọc, dữ liệu vẫn được giữ trong thống kê. Các tỷ trọng trong CSV ở dạng 0–1.
 
@@ -305,30 +305,30 @@ Tỷ trọng lượt hủy = DIVIDE([Số lượt hủy],
 
 **Trang 1 – Tổng quan kinh doanh**
 
-| Visual | Trường và measure |
-|---|---|
-| Card | Số lượt đặt, Số lượt hủy, Tỷ lệ hủy |
-| Line chart | Calendar[NămTháng], Số lượt đặt, chú giải hotel |
+| Visual     | Trường và measure                                |
+| ---------- | ------------------------------------------------ |
+| Card       | Số lượt đặt, Số lượt hủy, Tỷ lệ hủy              |
+| Line chart | Calendar[NămTháng], Số lượt đặt, chú giải hotel  |
 | Line chart | Calendar[Mùa], Lượt TB mỗi tháng, chú giải hotel |
-| Line chart | Calendar[Mùa], ADR trung vị, chú giải hotel |
+| Line chart | Calendar[Mùa], ADR trung vị, chú giải hotel      |
 
 **Trang 2 – Hủy phòng**
 
-| Visual | Trường và measure |
-|---|---|
-| Clustered column | lead_time_group, Tỷ lệ hủy, chú giải hotel |
-| Matrix có màu nền | deposit_type theo hotel, Tỷ lệ hủy và Số lượt đặt |
-| Clustered column | market_segment, Tỷ trọng lượt đặt và Tỷ trọng lượt hủy |
-| Stacked column | hotel, Đêm dự kiến, chú giải is_canceled |
+| Visual            | Trường và measure                                      |
+| ----------------- | ------------------------------------------------------ |
+| Clustered column  | lead_time_group, Tỷ lệ hủy, chú giải hotel             |
+| Matrix có màu nền | deposit_type theo hotel, Tỷ lệ hủy và Số lượt đặt      |
+| Clustered column  | market_segment, Tỷ trọng lượt đặt và Tỷ trọng lượt hủy |
+| Stacked column    | hotel, Đêm dự kiến, chú giải is_canceled               |
 
 **Trang 3 – Hành vi khách**
 
-| Visual | Trường và measure |
-|---|---|
-| Bar chart | country, số lượt Check-Out không hủy, chú giải hotel, top 10 |
-| Boxplot | market_segment, ADR và total_nights trên hai hình riêng cho lượt không hủy |
-| Matrix có màu nền | guest_type theo previous_cancel_group, Tỷ lệ hủy |
-| Column chart | total_of_special_requests, Tỷ lệ hủy |
+| Visual            | Trường và measure                                                          |
+| ----------------- | -------------------------------------------------------------------------- |
+| Bar chart         | country, số lượt Check-Out không hủy, chú giải hotel, top 10               |
+| Boxplot           | market_segment, ADR và total_nights trên hai hình riêng cho lượt không hủy |
+| Matrix có màu nền | guest_type theo previous_cancel_group, Tỷ lệ hủy                           |
+| Column chart      | total_of_special_requests, Tỷ lệ hủy                                       |
 
 Boxplot có thể dùng visual phù hợp trong Power BI hoặc xem hai hình đã tạo trong notebook. Để đối chiếu câu 7, giữ nguyên quy tắc lọc và kiểm tra số lượt theo phân khúc.
 
@@ -350,16 +350,12 @@ Thêm **Slicer** cho hotel, arrival_date và mùa. Dùng **Edit interactions** �
 
 ## 10. Phân công nhóm
 
-Phân công dự kiến cho ba phần tiền xử lý, phân tích và trực quan hóa. Nhóm cập nhật nhiệm vụ và đóng góp thực tế trước khi nộp.
-
-| Thành viên | Công việc dự kiến |
-|---|---|
-| Nguyễn Thuỳ Dương | Thu thập, kiểm tra và làm sạch dữ liệu |
-| Nguyễn Bá Tiến | Phân tích Pandas, bảng tổng hợp và diễn giải |
-| Quách Phương Thuý | Trực quan hóa, báo cáo và slide |
-| Cả nhóm | Kiểm thử, hoàn thiện Power BI nếu thực hiện, thuyết trình |
-
-Mỗi thành viên sử dụng tài khoản GitHub riêng và commit phần việc thực tế trong quá trình làm.
+| Thành viên                 | Công việc dự kiến                                         |
+| -------------------------- | --------------------------------------------------------- |
+| A53829 - Nguyễn Thuỳ Dương | Thu thập, kiểm tra và làm sạch dữ liệu                    |
+| A53556 - Nguyễn Bá Tiến    | Phân tích Pandas, bảng tổng hợp và diễn giải              |
+| A55019 - Quách Phương Thuý | Trực quan hóa, báo cáo và slide                           |
+| Cả nhóm                    | Kiểm thử, hoàn thiện Power BI nếu thực hiện, thuyết trình |
 
 ## 11. Checklist trước khi nộp
 
@@ -383,4 +379,3 @@ Mỗi thành viên sử dụng tài khoản GitHub riêng và commit phần vi�
 - [Microsoft Learn – DAX](https://learn.microsoft.com/dax/)
 - [Microsoft Learn – Sắp xếp cột](https://learn.microsoft.com/power-bi/create-reports/desktop-sort-by-column)
 - [Microsoft Learn – Thiết kế bảng ngày](https://learn.microsoft.com/power-bi/guidance/model-date-tables)
-
