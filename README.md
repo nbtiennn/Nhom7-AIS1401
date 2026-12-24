@@ -41,21 +41,21 @@ Nhom7-AIS1401/
 ├── README.md
 ├── requirements.txt
 ├── data/
-│   └── hotel_bookings.csv          # Tải theo hướng dẫn
+│   └── hotel_bookings.csv
 ├── notebooks/
-│   ├── 01_TV1_Tien_xu_ly.ipynb
-│   ├── 02_TV2_Phan_tich.ipynb
-│   └── 03_TV3_Truc_quan_hoa_va_bao_cao.ipynb
-├── outputs/                       # Sinh khi chạy notebook
-│   ├── hotel_bookings_clean.csv
-│   ├── summary_tables/
-│   ├── charts/
-│   └── Bao_cao_tom_tat.md
+│   ├── thu_thap_va_tien_xu_ly.ipynb
+│   ├── Phan_tich.ipynb
+│   └── Hotel_Booking_Analysis.ipynb  # Bản phân tích liền mạch trước đây
+├── outputs/
+│   ├── hotel_bookings_cleaned.csv  # CSV đã xử lý đã có trong kho
+│   ├── hotel_bookings_clean.csv   # Có thể dùng nếu đã tạo
+│   ├── summary_tables/            # Sinh khi chạy Phan_tich
+│   └── charts/                    # 10 biểu đồ PNG
 └── powerbi/
     └── Hotel_Booking_Dashboard.pbix # Khi nhóm hoàn thiện Power BI
 ```
 
-Notebook `Hotel_Booking_Analysis.ipynb` là bản phân tích liền mạch trước khi chia việc. Quy trình hiện tại sử dụng ba notebook TV1 → TV2 → TV3.
+Bộ 10 câu hỏi hiện tại nằm trong `notebooks/Phan_tich.ipynb`. Notebook liền mạch `Hotel_Booking_Analysis.ipynb` là bản trước đây. Notebook phân tích hiện tạo bảng và biểu đồ trực tiếp.
 
 ## 4. Cài đặt và chạy Python
 
@@ -72,19 +72,19 @@ python -m pip install -r requirements.txt
 jupyter notebook
 ```
 
-Tải `hotel_bookings.csv` từ nguồn ở mục 2, đặt trong `data/` hoặc thư mục gốc. Mở và chọn Run All lần lượt theo thứ tự
+Tải `hotel_bookings.csv` từ nguồn ở mục 2 nếu chưa có và đặt trong `data/`. Chạy các notebook theo thứ tự
 
-1. **TV1** đọc, kiểm tra, tạo biến và xuất `outputs/hotel_bookings_clean.csv`.
-2. **TV2** đọc CSV đã xử lý, trả lời 10 câu hỏi bằng Pandas, kiểm tra tổng và xuất các bảng vào `outputs/summary_tables/`.
-3. **TV3** đọc các bảng của TV2, xuất 10 biểu đồ vào `outputs/charts/` và báo cáo tóm tắt.
+1. **Tiền xử lý** chạy `notebooks/thu_thap_va_tien_xu_ly.ipynb` để kiểm tra và xuất CSV đã xử lý. Vị trí xuất phụ thuộc thư mục chạy notebook.
+2. **Phân tích** chạy `notebooks/Phan_tich.ipynb` để trả lời 10 câu, kiểm tra tổng, xuất bảng vào `outputs/summary_tables/` và hình vào `outputs/charts/`.
+3. Nếu đã có CSV đã xử lý, có thể chạy thẳng notebook phân tích. Notebook tìm các tên và vị trí CSV được liệt kê trong ô nạp dữ liệu. Khi chưa có CSV đã xử lý, notebook có thể đọc `data/hotel_bookings.csv`.
 
-Có thể mở Jupyter từ thư mục gốc hoặc `notebooks/`. Khi thay dữ liệu, chạy lại theo thứ tự trên. CSV và kết quả sinh ra có thể dùng tiếp trong Power BI.
+Có thể mở Jupyter từ thư mục gốc hoặc `notebooks/`. Khi thay dữ liệu, chạy lại các bước theo thứ tự. CSV và kết quả có thể dùng tiếp trong Power BI.
 
 ## 5. Quy trình xử lý dữ liệu
 
 1. Đọc CSV bằng `pd.read_csv()`, kiểm tra `shape`, `head()`, `tail()`, `info()`, `describe()` và `isna().sum()`.
 2. Kiểm tra `duplicated()`. Có 31.994 dòng giống hệt dòng đã xuất hiện. Dữ liệu không có mã đặt phòng duy nhất nên giữ các dòng này để tránh loại nhầm lượt đặt độc lập.
-3. Có 4 giá trị thiếu ở `children`. Notebook tạm thay bằng 0 và lưu cờ `children_missing`. Giữ giá trị thiếu ở `country`, `agent` và `company` vì chưa biết giá trị thực.
+3. Có 4 giá trị thiếu ở `children`. Notebook tạm thay bằng 0 và lưu cờ `children_missing`. TV1 dùng nhãn Unknown cho country thiếu và 0 cho mã agent, company thiếu. Các mã này cần được diễn giải thận trọng.
 4. Kiểm tra ngày không hợp lệ, số khách/đêm âm, số khách hoặc số đêm bằng 0, ADR âm và trạng thái hủy. Các dòng có dấu hiệu bất thường được thống kê để xem xét, không tự động xóa chỉ vì giá trị cực đoan.
 5. Tạo biến mới bằng Pandas và xuất CSV UTF-8 có BOM để Power BI đọc tiếng Việt.
 
@@ -93,41 +93,42 @@ Có thể mở Jupyter từ thư mục gốc hoặc `notebooks/`. Khi thay dữ 
 | total_nights | stays_in_weekend_nights + stays_in_week_nights |
 | total_guests | adults + children + babies |
 | arrival_date | Ghép năm, tháng, ngày dự kiến đến |
-| month_num | Ánh xạ tên tháng thành số 1–12 |
+| arrival_month_num | Ánh xạ tên tháng thành số 1–12 |
 | season | Đông (12–2), Xuân (3–5), Hạ (6–8), Thu (9–11) |
 | lead_time_group | Chia khoảng ngày đặt trước bằng pd.cut() |
 | guest_type | Mới hoặc Quay lại theo is_repeated_guest |
-| has_children | children + babies > 0 |
+| is_family | 1 nếu children hoặc babies lớn hơn 0 |
 | previous_cancel_group | Từng hủy nếu previous_cancellations > 0, còn lại chưa ghi nhận hủy |
 
-Sau xử lý vẫn có 119.390 dòng. Quy ước mùa theo Bắc bán cầu. Số lượt theo tháng/mùa được gộp qua các năm và chưa chuẩn hóa theo thời gian quan sát.
+Sau xử lý vẫn có 119.390 dòng. Notebook phân tích tạo lại season, lead_time_group, guest_type và previous_cancel_group từ các cột nguồn. Quy ước mùa theo Bắc bán cầu. Câu 1 chia tổng lượt theo mùa cho số tháng lịch được quan sát trong mùa, gồm cả tháng có 0 lượt tại một khách sạn.
 
 ## 6. Câu hỏi nghiên cứu
 
 | STT | Câu hỏi | Phương pháp | Biểu đồ |
 |---:|---|---|---|
-| 1 | Nhu cầu đặt phòng của City Hotel và Resort Hotel biến động theo tháng, năm và mùa thế nào? | Grouper, groupby, size | Đường |
-| 2 | Mối liên hệ giữa thời gian đặt trước và tỷ lệ hủy có khác nhau giữa hai khách sạn không? | cut, groupby, pivot | Cột nhóm |
-| 3 | Tỷ lệ hủy thay đổi thế nào theo loại đặt cọc tại từng khách sạn? | groupby, pivot | Heatmap |
-| 4 | Kênh nào đóng góp nhiều lượt hủy nhất và tỷ lệ hủy có tương xứng với quy mô đặt phòng? | agg, sum, mean | Cột so sánh tỷ trọng |
-| 5 | Phân khúc thị trường nào có nhiều lượt đặt nhất và phân khúc nào có tỷ lệ hủy thấp nhất? | groupby, agg, sort_values | Scatter |
-| 6 | ADR biến động theo mùa và loại khách sạn thế nào? | loc, groupby, median | Đường |
-| 7 | Bao nhiêu đêm dự kiến gắn với lượt đặt bị hủy và khách sạn nào có tỷ trọng cao hơn? | groupby, sum, unstack | Cột chồng |
-| 8 | Khách mới và quay lại có tỷ lệ hủy khác nhau thế nào khi xét lịch sử hủy? | where, groupby, pivot | Heatmap |
-| 9 | Lượt đặt có trẻ em/trẻ sơ sinh khác nhóm còn lại về số đêm và loại phòng dự kiến thế nào? | groupby, crosstab | Cột chồng |
-| 10 | Tỷ lệ hủy thay đổi ra sao theo số yêu cầu đặc biệt? | groupby, size, mean | Cột |
+| 1 | Lượt đặt trung bình mỗi tháng và mùa khác nhau thế nào giữa hai khách sạn? | Đếm theo tháng-năm, chia tổng theo mùa cho số tháng quan sát | Đường |
+| 2 | Tỷ lệ hủy thay đổi thế nào theo thời gian đặt trước ở từng khách sạn? | cut, groupby, pivot | Cột nhóm |
+| 3 | Tỷ lệ hủy khác nhau thế nào theo loại đặt cọc ở từng khách sạn? | groupby, pivot, kiểm tra số lượt và số hủy của Non Refund | Heatmap |
+| 4 | Phân khúc nào đóng góp nhiều lượt hủy nhất, có tương xứng với quy mô không? | So tỷ trọng lượt đặt và lượt hủy theo market_segment | Cột so tỷ trọng |
+| 5 | Khách thực đến chủ yếu từ quốc gia nào, cơ cấu hai khách sạn khác nhau ra sao? | Lọc Check-Out không hủy, top 10 chung và tỷ trọng theo khách sạn | Cột ngang top 10 |
+| 6 | ADR biến động thế nào theo mùa và khách sạn? | Lọc ADR không âm, groupby, median | Đường |
+| 7 | ADR và số đêm của lượt không hủy khác nhau thế nào giữa các phân khúc? | Lọc không hủy, thống kê ADR và total_nights theo market_segment | Boxplot |
+| 8 | Khách mới và quay lại hủy khác nhau thế nào khi xét lịch sử hủy? | where, groupby, pivot | Heatmap |
+| 9 | Bao nhiêu đêm dự kiến gắn với lượt hủy ở mỗi khách sạn? | groupby, sum theo hotel và is_canceled | Cột chồng |
+| 10 | Tỷ lệ hủy thay đổi thế nào theo số yêu cầu đặc biệt? | groupby, size, mean | Cột |
 
-Notebook có mã, bảng kết quả, biểu đồ và nhận xét cho từng câu. Tỷ lệ hủy được tính bằng số lượt hủy chia tổng lượt trong nhóm.
+Notebook có mã, bảng, biểu đồ và nhận xét cho từng câu. Tỷ lệ hủy bằng số lượt hủy chia tổng lượt trong nhóm. Câu 5 loại quốc gia thiếu khỏi mẫu số và đếm riêng số lượt thiếu. Câu 7 ẩn điểm ngoại lệ trên hình để dễ đọc, dữ liệu vẫn được giữ trong thống kê. Các tỷ trọng trong CSV ở dạng 0–1.
 
 ## 7. Kết quả nổi bật
 
 - City Hotel có 79.330 lượt, Resort Hotel có 40.060 lượt. Tỷ lệ hủy chung là 37,04%.
-- Kênh TA/TO có 97.870 lượt đặt và 40.152 lượt hủy, tương ứng tỷ lệ hủy 41,03%. Direct có tỷ lệ hủy 17,46%.
-- Online TA là phân khúc có nhiều lượt nhất với 56.477 lượt. Trong các phân khúc có ít nhất 1.000 lượt, Direct có tỷ lệ hủy thấp nhất, khoảng 15,34%.
+- Online TA có 20.739 lượt hủy, chiếm khoảng 46,90% tổng lượt hủy và 47,30% tổng lượt đặt. Groups có tỷ trọng hủy khoảng 27,35%, cao hơn tỷ trọng đặt 16,59%.
+- Non Refund có tỷ lệ hủy khoảng 99,81% tại City Hotel và 95,99% tại Resort Hotel. Cần kiểm tra chính sách và cách ghi nhận trước khi diễn giải.
+- ADR trung vị mùa Hạ khoảng 111,60 tại City Hotel và 153,00 tại Resort Hotel, cao nhất trong các mùa ở cả hai khách sạn.
 - City Hotel có 101.103 đêm dự kiến gắn với lượt hủy, Resort Hotel có 53.114 đêm. Chưa thể xác định số đêm thực sự mất vì phòng có thể được bán lại.
-- Nhóm không có yêu cầu đặc biệt có tỷ lệ hủy 47,72%, nhóm có một yêu cầu là 22,02%. Có thể khảo sát thêm đặc điểm khách trước khi áp dụng biện pháp xác nhận.
+- Nhóm không có yêu cầu đặc biệt có tỷ lệ hủy 47,72%, nhóm có một yêu cầu là 22,02%.
 
-Có thể theo dõi nhu cầu theo mùa để lập kế hoạch nhân sự, theo dõi tỷ lệ hủy theo kênh và thời gian đặt trước, đồng thời kiểm tra các nhóm có tỷ lệ hủy cao. Các đề xuất cần được kiểm chứng. Dữ liệu chỉ phản ánh hai khách sạn trong giai đoạn thu thập, chưa cho biết công suất phòng hay tất cả yếu tố gây nhiễu. ADR âm được loại riêng khỏi câu phân tích giá. Với câu 5, ngưỡng 1.000 lượt giúp hạn chế diễn giải nhóm rất nhỏ.
+Có thể theo dõi nhu cầu theo mùa để lập kế hoạch nhân sự, theo dõi tỷ lệ hủy theo phân khúc và thời gian đặt trước, đồng thời kiểm tra các nhóm có tỷ lệ hủy cao. Các đề xuất cần được kiểm chứng. Dữ liệu chỉ phản ánh hai khách sạn trong giai đoạn thu thập, chưa cho biết công suất phòng hay tất cả yếu tố gây nhiễu. ADR âm được loại riêng khỏi phép tính giá. Cần xem số lượt của nhóm khi diễn giải các tỷ lệ cao.
 
 ## 8. Power BI
 
@@ -135,10 +136,10 @@ Power BI là phần **tùy chọn** theo đề bài. Dashboard cần sử dụng
 
 ### 8.1. Chuẩn bị nguồn
 
-1. Chạy toàn bộ notebook để tạo `outputs/hotel_bookings_clean.csv`.
+1. Dùng `outputs/hotel_bookings_cleaned.csv` hoặc `outputs/hotel_bookings_clean.csv` nếu đã tạo. Có thể chạy TV1 để xuất lại CSV và chọn đúng vị trí tệp.
 2. Mở Power BI Desktop, chọn **Get data → Text/CSV**, chọn CSV đã xử lý.
 3. Chọn **Transform Data**. Đổi tên bảng thành `Bookings`.
-4. Kiểm tra kiểu dữ liệu. Đặt `arrival_date` thành Date, `is_canceled`, `lead_time`, `total_nights`, `total_guests`, `month_num` thành Whole Number, `has_children` thành True/False. Các cột hotel, season, guest_type, distribution_channel và lead_time_group là Text. `agent` và `company` là mã định danh, có thể đặt Text.
+4. Đặt `arrival_date` thành Date, `is_canceled`, `lead_time`, `total_nights` và `total_guests` thành Whole Number nếu có. Đặt `adr` thành Decimal Number. Các cột hotel, country, market_segment và deposit_type là Text. `agent` và `company` có thể đặt Text để giữ mã định danh. Tạo cột còn thiếu theo mục 8.3.
 5. Chọn **Close & Apply**. Kiểm tra bảng có 119.390 dòng và tổng lượt hủy là 44.224 với dữ liệu gốc đã dùng.
 
 ### 8.2. Tạo đường dẫn có thể cập nhật
@@ -182,14 +183,14 @@ Số đêm TB = AVERAGE(Bookings[total_nights])
 Ngày đặt trước TB = AVERAGE(Bookings[lead_time])
 ```
 
-Định dạng **Tỷ lệ hủy** là Percentage với 2 chữ số thập phân. Định dạng số lượt là số nguyên có dấu phân cách hàng nghìn. Không lấy trung bình các tỷ lệ nhóm để tính tỷ lệ chung. Measure chia tổng số lượt hủy cho tổng số lượt trong ngữ cảnh bộ lọc.
+Định dạng **Tỷ lệ hủy** là Percentage với 2 chữ số thập phân. Định dạng số lượt là số nguyên có dấu phân cách hàng nghìn. Measure chia tổng số lượt hủy cho tổng số lượt trong ngữ cảnh bộ lọc.
 
 Nếu cần biểu đồ theo thời gian liên tục, tạo bảng ngày bằng **New table**.
 
 ```dax
 Calendar = CALENDAR(
-    DATE(YEAR(MIN(Bookings[arrival_date])), 1, 1),
-    DATE(YEAR(MAX(Bookings[arrival_date])), 12, 31)
+    DATE(YEAR(MIN(Bookings[arrival_date])), MONTH(MIN(Bookings[arrival_date])), 1),
+    EOMONTH(MAX(Bookings[arrival_date]), 0)
 )
 ```
 
@@ -209,27 +210,77 @@ Tháng = FORMAT(Calendar[Date], "MMM")
 
 Chọn cột Tháng, dùng **Sort by column → Tháng số**. Trong Model view, nối `Calendar[Date]` (1) với `Bookings[arrival_date]` (nhiều), hướng lọc một chiều từ Calendar. Đánh dấu Calendar là Date table theo cột Date. Khi vẽ chuỗi thời gian, dùng năm và tháng từ Calendar để phân biệt các năm.
 
+Tạo thêm các cột trong Calendar bằng **New column**.
+
+```dax
+NămTháng = YEAR(Calendar[Date]) * 100 + MONTH(Calendar[Date])
+```
+
+```dax
+Mùa = SWITCH(TRUE(),
+    MONTH(Calendar[Date]) IN {3,4,5}, "Xuân",
+    MONTH(Calendar[Date]) IN {6,7,8}, "Hạ",
+    MONTH(Calendar[Date]) IN {9,10,11}, "Thu",
+    "Đông"
+)
+```
+
+Tạo measure trung bình tháng cho câu 1. Dùng mùa từ Calendar để số tháng quan sát gồm cả tháng không có lượt trong khách sạn đang lọc.
+
+```dax
+Lượt TB mỗi tháng = DIVIDE([Số lượt đặt], DISTINCTCOUNT(Calendar[NămTháng]))
+```
+
+Nếu CSV thiếu các cột dẫn xuất sau, tạo bằng **New column** trong Bookings.
+
+```dax
+total_nights = Bookings[stays_in_weekend_nights] + Bookings[stays_in_week_nights]
+```
+
+```dax
+lead_time_group = SWITCH(TRUE(),
+    Bookings[lead_time] <= 7, "0–7",
+    Bookings[lead_time] <= 30, "8–30",
+    Bookings[lead_time] <= 90, "31–90",
+    Bookings[lead_time] <= 180, "91–180",
+    Bookings[lead_time] <= 365, "181–365",
+    ">365"
+)
+```
+
+```dax
+guest_type = IF(Bookings[is_repeated_guest] = 1, "Quay lại", "Mới")
+```
+
+```dax
+previous_cancel_group = IF(Bookings[previous_cancellations] > 0,
+    "Từng hủy", "Chưa ghi nhận hủy")
+```
+
 Để sắp xếp nhóm thời gian đặt trước, tạo cột sau trong Bookings rồi chọn `lead_time_group` và **Sort by column → Thứ tự nhóm đặt trước**.
 
 ```dax
 Thứ tự nhóm đặt trước =
-SWITCH(Bookings[lead_time_group],
-    "0–7", 1, "8–30", 2, "31–90", 3,
-    "91–180", 4, "181–365", 5, ">365", 6
+SWITCH(TRUE(),
+    Bookings[lead_time] <= 7, 1,
+    Bookings[lead_time] <= 30, 2,
+    Bookings[lead_time] <= 90, 3,
+    Bookings[lead_time] <= 180, 4,
+    Bookings[lead_time] <= 365, 5,
+    6
 )
 ```
 
 ### 8.4. Thiết kế dashboard
 
-Tạo thêm các measure sau bằng **New measure** để đối chiếu câu 4, 6 và 7.
+Tạo thêm các measure sau bằng **New measure** để đối chiếu các câu hỏi.
 
 ```dax
 Đêm dự kiến = SUM(Bookings[total_nights])
 ```
 
 ```dax
-Đêm gắn với lượt hủy =
-CALCULATE([Đêm dự kiến], Bookings[is_canceled] = 1)
+Đêm gắn với lượt hủy = CALCULATE([Đêm dự kiến], Bookings[is_canceled] = 1)
 ```
 
 ```dax
@@ -240,36 +291,48 @@ Tỷ trọng đêm hủy = DIVIDE([Đêm gắn với lượt hủy], [Đêm dự
 ADR trung vị = CALCULATE(MEDIAN(Bookings[adr]), Bookings[adr] >= 0)
 ```
 
-Định dạng Tỷ trọng đêm hủy và Tỷ lệ hủy thành Percentage. Với câu 8, cột `previous_cancel_group` trong CSV phân biệt từng hủy và chưa ghi nhận hủy. Với câu 9, dùng `reserved_room_type` cho loại phòng dự kiến.
+```dax
+Tỷ trọng lượt đặt = DIVIDE([Số lượt đặt],
+    CALCULATE([Số lượt đặt], ALLSELECTED(Bookings[market_segment])), 0)
+```
+
+```dax
+Tỷ trọng lượt hủy = DIVIDE([Số lượt hủy],
+    CALCULATE([Số lượt hủy], ALLSELECTED(Bookings[market_segment])), 0)
+```
+
+Định dạng các tỷ trọng thành Percentage. Với câu 5, lọc `reservation_status = Check-Out`, `is_canceled = 0` và loại country trống hoặc Unknown. Chọn top 10 quốc gia theo tổng lượt của cả hai khách sạn. Với câu 7, lọc `is_canceled = 0` và ADR không âm riêng cho hình ADR.
 
 **Trang 1 – Tổng quan kinh doanh**
 
 | Visual | Trường và measure |
 |---|---|
 | Card | Số lượt đặt, Số lượt hủy, Tỷ lệ hủy |
-| Line chart | Ngày đến theo tháng và năm, Số lượt đặt |
-| Line chart | season, ADR trung vị, chú giải hotel |
-| Scatter chart | market_segment làm nhóm, Số lượt đặt và Tỷ lệ hủy |
+| Line chart | Calendar[NămTháng], Số lượt đặt, chú giải hotel |
+| Line chart | Calendar[Mùa], Lượt TB mỗi tháng, chú giải hotel |
+| Line chart | Calendar[Mùa], ADR trung vị, chú giải hotel |
 
 **Trang 2 – Hủy phòng**
 
 | Visual | Trường và measure |
 |---|---|
 | Clustered column | lead_time_group, Tỷ lệ hủy, chú giải hotel |
-| Matrix có màu nền | deposit_type theo hotel, Tỷ lệ hủy |
-| Bar chart | distribution_channel, Số lượt hủy và Số lượt đặt |
-| Stacked column | hotel, total_nights tổng hợp theo is_canceled |
+| Matrix có màu nền | deposit_type theo hotel, Tỷ lệ hủy và Số lượt đặt |
+| Clustered column | market_segment, Tỷ trọng lượt đặt và Tỷ trọng lượt hủy |
+| Stacked column | hotel, Đêm dự kiến, chú giải is_canceled |
 
 **Trang 3 – Hành vi khách**
 
 | Visual | Trường và measure |
 |---|---|
+| Bar chart | country, số lượt Check-Out không hủy, chú giải hotel, top 10 |
+| Boxplot | market_segment, ADR và total_nights trên hai hình riêng cho lượt không hủy |
 | Matrix có màu nền | guest_type theo previous_cancel_group, Tỷ lệ hủy |
-| Matrix | has_children theo reserved_room_type, Số lượt đặt |
-| Column chart | has_children, Số đêm TB |
 | Column chart | total_of_special_requests, Tỷ lệ hủy |
 
-Thêm **Slicer** cho hotel, arrival_date và season. Dùng **Edit interactions** để kiểm tra bộ lọc. Sắp xếp mùa theo thứ tự muốn trình bày và nhóm thời gian đặt trước theo mục 8.3. Khi so sánh nhóm ít lượt, hiển thị thêm Số lượt đặt. Số đêm của lượt hủy là số đêm dự kiến, chưa cho biết phòng có được bán lại hay không.
+Boxplot có thể dùng visual phù hợp trong Power BI hoặc xem hai hình đã tạo trong notebook. Để đối chiếu câu 7, giữ nguyên quy tắc lọc và kiểm tra số lượt theo phân khúc.
+
+Thêm **Slicer** cho hotel, arrival_date và mùa. Dùng **Edit interactions** để kiểm tra bộ lọc. Sắp xếp mùa theo thứ tự muốn trình bày và nhóm thời gian đặt trước theo mục 8.3. Khi so sánh nhóm ít lượt, hiển thị thêm Số lượt đặt. Số đêm của lượt hủy là số đêm dự kiến, chưa cho biết phòng có được bán lại hay không.
 
 ### 8.5. Kiểm tra và bàn giao
 
@@ -287,7 +350,7 @@ Thêm **Slicer** cho hotel, arrival_date và season. Dùng **Edit interactions**
 
 ## 10. Phân công nhóm
 
-Phân công dự kiến theo README ban đầu. Nhóm cập nhật nhiệm vụ và đóng góp thực tế trước khi nộp.
+Phân công dự kiến cho ba phần tiền xử lý, phân tích và trực quan hóa. Nhóm cập nhật nhiệm vụ và đóng góp thực tế trước khi nộp.
 
 | Thành viên | Công việc dự kiến |
 |---|---|
@@ -320,3 +383,4 @@ Mỗi thành viên sử dụng tài khoản GitHub riêng và commit phần vi�
 - [Microsoft Learn – DAX](https://learn.microsoft.com/dax/)
 - [Microsoft Learn – Sắp xếp cột](https://learn.microsoft.com/power-bi/create-reports/desktop-sort-by-column)
 - [Microsoft Learn – Thiết kế bảng ngày](https://learn.microsoft.com/power-bi/guidance/model-date-tables)
+
