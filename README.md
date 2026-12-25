@@ -59,7 +59,7 @@ Nhom7-AIS1401/
 
 Notebook phân tích xuất bảng vào `outputs/summary_tables/`. Notebook trực quan hóa xuất hình vào `outputs/biểu đồ/`.
 
-## 5. Phân công nhóm
+## 4. Phân công nhóm
 
 | Thành viên | Công việc thực hiện |
 |---|---|
@@ -67,7 +67,7 @@ Notebook phân tích xuất bảng vào `outputs/summary_tables/`. Notebook tr�
 | A53829 - Nguyễn Thuỳ Dương | Thu thập và tiền xử lý dữ liệu, Power BI |
 | A55019 - Quách Phương Thuý | Trực quan hóa, ảnh biểu đồ, báo cáo, slide |
 
-## 4. Cài đặt và chạy Python
+## 5. Cài đặt và chạy Python
 
 ```bash
 git clone https://github.com/nbtiennn/Nhom7-AIS1401.git
