@@ -1,0 +1,13 @@
+﻿lead_time_group,hotel,bookings,canceled,cancel_rate,sort_order
+0-7 ngày,City Hotel,10808,1319,0.122039,1
+0-7 ngày,Resort Hotel,8938,583,0.065227,1
+8-30 ngày,City Hotel,12554,3880,0.309065,2
+8-30 ngày,Resort Hotel,6406,1403,0.219013,2
+31-90 ngày,City Hotel,20797,8300,0.399096,3
+31-90 ngày,Resort Hotel,8756,2841,0.324463,3
+91-180 ngày,City Hotel,18223,8746,0.479943,4
+91-180 ngày,Resort Hotel,8216,3075,0.374270,4
+181-365 ngày,City Hotel,14244,8934,0.627211,5
+181-365 ngày,Resort Hotel,7300,3013,0.412740,5
+Trên 365 ngày,City Hotel,2704,1923,0.711169,6
+Trên 365 ngày,Resort Hotel,444,207,0.466216,6
