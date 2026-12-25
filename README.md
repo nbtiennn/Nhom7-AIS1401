@@ -63,7 +63,7 @@ Notebook phân tích xuất bảng vào `outputs/summary_tables/`. Notebook tr�
 
 | Thành viên | Công việc thực hiện | Sản phẩm bàn giao |
 |---|---|---|
-| A53556 – Nguyễn Bá Tiến | Viết notebook phân tích bằng Pandas, kiểm tra số liệu, xuất 11 bảng CSV và viết README.<br>**10 câu hỏi phụ trách**<br>| `notebooks/A53556_Phan_tich.ipynb`<br>`outputs/summary_tables/`<br>`README.md` |
+| A53556 – Nguyễn Bá Tiến | Viết notebook phân tích bằng Pandas, kiểm tra số liệu, xuất 11 bảng CSV và viết README.<br>**10 câu hỏi phân tích**<br>| `notebooks/A53556_Phan_tich.ipynb`<br>`outputs/summary_tables/`<br>`README.md` |
 | A53829 – Nguyễn Thuỳ Dương | Thu thập và kiểm tra dữ liệu. Xử lý dữ liệu thiếu, kiểm tra trùng lặp, kiểu dữ liệu và ngoại lệ. Tạo biến dẫn xuất, xuất CSV sạch. Xây dựng dashboard Power BI. | `notebooks/A53829_Thu_thap_va_tien_xu_ly.ipynb`<br>`data/hotel_bookings_cleaned.csv`<br>`powerbi/Hotel_Booking_Dashboard.pbix` |
 | A55019 – Quách Phương Thuý | Trực quan hóa 10 câu hỏi, xuất ảnh PNG và đối chiếu với bảng tổng hợp. Viết báo cáo, tổng hợp phát hiện, đề xuất và hạn chế. Chuẩn bị slide và thuyết trình. | `notebooks/A55019_Truc_quan_hoa.ipynb`<br>`outputs/biểu đồ/`<br>`reports/` |
 
