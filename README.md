@@ -61,44 +61,11 @@ Notebook phân tích xuất bảng vào `outputs/summary_tables/`. Notebook tr�
 
 ## 4. Phân công nhóm
 
-### A53556 – Nguyễn Bá Tiến: Phân tích dữ liệu và README
-
-- Viết notebook phân tích, trả lời 10 câu hỏi bằng Pandas.
-
-**10 câu hỏi phụ trách**
-
-1. Lượt đặt trung bình mỗi tháng và mùa khác nhau thế nào giữa hai khách sạn?
-2. Tỷ lệ hủy thay đổi thế nào theo thời gian đặt trước ở từng khách sạn?
-3. Tỷ lệ hủy khác nhau thế nào theo loại đặt cọc ở từng khách sạn?
-4. Phân khúc nào đóng góp nhiều lượt hủy nhất, có tương xứng với quy mô không?
-5. Khách thực đến chủ yếu từ quốc gia nào, cơ cấu hai khách sạn khác nhau ra sao?
-6. ADR biến động thế nào theo mùa và khách sạn?
-7. ADR và số đêm của lượt không hủy khác nhau thế nào giữa các phân khúc?
-8. Khách mới và quay lại hủy khác nhau thế nào khi xét lịch sử hủy?
-9. Bao nhiêu đêm dự kiến gắn với lượt hủy ở mỗi khách sạn?
-10. Tỷ lệ hủy thay đổi thế nào theo số yêu cầu đặc biệt?
-
-- Xuất 11 bảng CSV, kiểm tra số liệu và viết README.
-
-**Bàn giao** `notebooks/A53556_Phan_tich.ipynb`, `outputs/summary_tables/`, `README.md`.
-
-### A53829 – Nguyễn Thuỳ Dương: Thu thập, tiền xử lý và Power BI
-
-- Thu thập dữ liệu, kiểm tra cấu trúc và thống kê cơ bản.
-- Kiểm tra dữ liệu thiếu, trùng lặp, kiểu dữ liệu và ngoại lệ.
-- Tạo các biến phục vụ phân tích, xuất CSV sạch.
-- Phụ trách kết nối dữ liệu, tạo chỉ số và dashboard Power BI.
-
-**Bàn giao** `notebooks/A53829_Thu_thap_va_tien_xu_ly.ipynb`, `data/hotel_bookings_cleaned.csv`, `powerbi/Hotel_Booking_Dashboard.pbix`.
-
-### A55019 – Quách Phương Thuý: Trực quan hóa, báo cáo và slide
-
-- Vẽ 10 biểu đồ theo câu hỏi nghiên cứu, thêm tiêu đề và nhãn.
-- Xuất ảnh PNG, đối chiếu số liệu với bảng tổng hợp.
-- Viết báo cáo, tổng hợp phát hiện, đề xuất và hạn chế.
-- Chuẩn bị slide và nội dung thuyết trình.
-
-**Bàn giao** `notebooks/A55019_Truc_quan_hoa.ipynb`, `outputs/biểu đồ/`, `reports/`.
+| Thành viên | Công việc thực hiện | Sản phẩm bàn giao |
+|---|---|---|
+| A53556 – Nguyễn Bá Tiến | Viết notebook phân tích bằng Pandas, kiểm tra số liệu, xuất 11 bảng CSV và viết README.<br>**10 câu hỏi phụ trách**<br>1. Lượt đặt trung bình mỗi tháng và mùa khác nhau thế nào giữa hai khách sạn?<br>2. Tỷ lệ hủy thay đổi thế nào theo thời gian đặt trước ở từng khách sạn?<br>3. Tỷ lệ hủy khác nhau thế nào theo loại đặt cọc ở từng khách sạn?<br>4. Phân khúc nào đóng góp nhiều lượt hủy nhất, có tương xứng với quy mô không?<br>5. Khách thực đến chủ yếu từ quốc gia nào, cơ cấu hai khách sạn khác nhau ra sao?<br>6. ADR biến động thế nào theo mùa và khách sạn?<br>7. ADR và số đêm của lượt không hủy khác nhau thế nào giữa các phân khúc?<br>8. Khách mới và quay lại hủy khác nhau thế nào khi xét lịch sử hủy?<br>9. Bao nhiêu đêm dự kiến gắn với lượt hủy ở mỗi khách sạn?<br>10. Tỷ lệ hủy thay đổi thế nào theo số yêu cầu đặc biệt? | `notebooks/A53556_Phan_tich.ipynb`<br>`outputs/summary_tables/`<br>`README.md` |
+| A53829 – Nguyễn Thuỳ Dương | Thu thập và kiểm tra dữ liệu. Xử lý dữ liệu thiếu, kiểm tra trùng lặp, kiểu dữ liệu và ngoại lệ. Tạo biến dẫn xuất, xuất CSV sạch. Xây dựng dashboard Power BI. | `notebooks/A53829_Thu_thap_va_tien_xu_ly.ipynb`<br>`data/hotel_bookings_cleaned.csv`<br>`powerbi/Hotel_Booking_Dashboard.pbix` |
+| A55019 – Quách Phương Thuý | Trực quan hóa 10 câu hỏi, xuất ảnh PNG và đối chiếu với bảng tổng hợp. Viết báo cáo, tổng hợp phát hiện, đề xuất và hạn chế. Chuẩn bị slide và thuyết trình. | `notebooks/A55019_Truc_quan_hoa.ipynb`<br>`outputs/biểu đồ/`<br>`reports/` |
 
 ## 5. Cài đặt và chạy Python
 
