@@ -44,7 +44,7 @@ Nhom7-AIS1401/
 │   ├── hotel_bookings.csv
 │   └── hotel_bookings_cleaned.csv
 ├── notebooks/
-│   ├── thu_thap_va_tien_xu_ly.ipynb
+│   ├── A53829_Thu_thap_va_tien_xu_ly.ipynb
 │   ├── A53556_Phan_tich.ipynb
 │   └── A55019_Truc_quan_hoa.ipynb
 ├── outputs/
