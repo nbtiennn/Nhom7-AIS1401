@@ -61,11 +61,36 @@ Notebook phân tích xuất bảng vào `outputs/summary_tables/`. Notebook tr�
 
 ## 4. Phân công nhóm
 
-| Thành viên | Công việc thực hiện |
-|---|---|
-| A53556 - Nguyễn Bá Tiến | Notebook phân tích, tạo bảng tổng hợp, README |
-| A53829 - Nguyễn Thuỳ Dương | Thu thập và tiền xử lý dữ liệu, Power BI |
-| A55019 - Quách Phương Thuý | Trực quan hóa, ảnh biểu đồ, báo cáo, slide |
+### A53556 – Nguyễn Bá Tiến: Phân tích dữ liệu và README
+
+- Viết notebook phân tích, trả lời 10 câu hỏi bằng Pandas.
+- Phân tích lượt đặt theo tháng, mùa và tỷ lệ hủy theo thời gian đặt trước.
+- So sánh tỷ lệ hủy theo loại đặt cọc, tỷ trọng đặt và hủy theo phân khúc.
+- Phân tích quốc gia của lượt thực đến và ADR theo mùa, khách sạn.
+- So sánh ADR và số đêm của lượt không hủy theo phân khúc.
+- Phân tích tỷ lệ hủy theo loại khách, lịch sử hủy và số yêu cầu đặc biệt.
+- Tổng hợp số đêm dự kiến gắn với lượt hủy ở mỗi khách sạn.
+- Xuất 11 bảng CSV, kiểm tra số liệu và viết README.
+
+**Bàn giao** `notebooks/A53556_Phan_tich.ipynb`, `outputs/summary_tables/`, `README.md`.
+
+### A53829 – Nguyễn Thuỳ Dương: Thu thập, tiền xử lý và Power BI
+
+- Thu thập dữ liệu, kiểm tra cấu trúc và thống kê cơ bản.
+- Kiểm tra dữ liệu thiếu, trùng lặp, kiểu dữ liệu và ngoại lệ.
+- Tạo các biến phục vụ phân tích, xuất CSV sạch.
+- Phụ trách kết nối dữ liệu, tạo chỉ số và dashboard Power BI.
+
+**Bàn giao** `notebooks/A53829_Thu_thap_va_tien_xu_ly.ipynb`, `data/hotel_bookings_cleaned.csv`, `powerbi/Hotel_Booking_Dashboard.pbix`.
+
+### A55019 – Quách Phương Thuý: Trực quan hóa, báo cáo và slide
+
+- Vẽ 10 biểu đồ theo câu hỏi nghiên cứu, thêm tiêu đề và nhãn.
+- Xuất ảnh PNG, đối chiếu số liệu với bảng tổng hợp.
+- Viết báo cáo, tổng hợp phát hiện, đề xuất và hạn chế.
+- Chuẩn bị slide và nội dung thuyết trình.
+
+**Bàn giao** `notebooks/A55019_Truc_quan_hoa.ipynb`, `outputs/biểu đồ/`, `reports/`.
 
 ## 5. Cài đặt và chạy Python
 
