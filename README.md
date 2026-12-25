@@ -50,12 +50,14 @@ Nhom7-AIS1401/
 ├── outputs/
 │   ├── summary_tables/  # 11 bảng CSV cho 10 câu hỏi
 │   └── biểu đồ/         # Q01.png đến Q10.png
-└── reports/
-    ├── BTL_Nhom7_DATASET2.pdf
-    └── Phân tích dữ liệu đặt phòng khách sạn – Nhóm 7.pdf
+├── reports/
+│   ├── BTL_Nhom7_DATASET2.pdf
+│   └── Phân tích dữ liệu đặt phòng khách sạn – Nhóm 7.pdf
+└── powerbi/
+    └── Hotel_Booking_Dashboard.pbix
 ```
 
-Notebook phân tích hiện có tên `A53556_Phan_tich.ipynb`. Notebook trực quan hóa đọc dữ liệu sạch và xuất hình vào `outputs/biểu đồ/`.
+Notebook phân tích xuất bảng vào `outputs/summary_tables/`. Notebook trực quan hóa xuất hình vào `outputs/biểu đồ/`.
 
 ## 4. Cài đặt và chạy Python
 
