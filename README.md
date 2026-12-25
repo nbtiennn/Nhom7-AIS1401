@@ -145,11 +145,74 @@ Nếu loại 31.994 dòng trùng hoàn toàn trong CSV gốc, còn 87.396 dòng 
 
 ## 9. Power BI
 
-Mở `powerbi/Hotel_Booking_Dashboard.pbix` bằng Power BI Desktop trên Windows.
+### 9.1. Giới thiệu
 
-Nếu cần cập nhật dữ liệu, chọn **Transform data → Data source settings → Change Source** và trỏ đến `data/hotel_bookings_cleaned.csv` trên máy. Chọn **Close & Apply**, sau đó **Refresh**.
+Dashboard được xây dựng bằng Power BI Desktop, sử dụng dữ liệu
+`data/hotel_bookings_cleaned.csv` sau quá trình tiền xử lý.
 
-Đối chiếu tổng 119.390 lượt đặt và 44.224 lượt hủy với notebook.
+Mục tiêu là trực quan hóa kết quả phân tích, theo dõi tình hình
+đặt phòng, tỷ lệ hủy và hành vi khách hàng.
+
+File dashboard: [Hotel_Booking_Dashboard.pbix](powerbi/Hotel_Booking_Dashboard.pbix)
+
+### 9.2. Thiết kế dashboard
+
+Dashboard gồm 3 trang:
+
+| Trang | Nội dung |
+|---|---|
+| Tổng quan kinh doanh | Các chỉ số KPI, số lượt đặt phòng theo tháng và mùa, ADR trung vị theo mùa và loại khách sạn. |
+| Phân tích hủy phòng | Tỷ lệ hủy theo thời gian đặt trước, hình thức đặt cọc, phân khúc thị trường và số đêm dự kiến gắn với lượt hủy. |
+| Hành vi khách hàng | Top 10 quốc gia, Boxplot phân bố ADR và số đêm lưu trú, lịch sử hủy phòng và số yêu cầu đặc biệt. |
+
+Dashboard hỗ trợ 3 bộ lọc tương tác:
+
+- Loại khách sạn (Hotel).
+- Số ngày đặt trước (Lead Time).
+- Mùa (Season).
+
+### 9.3. Hướng dẫn mở và cập nhật dữ liệu
+
+1. Tải repository về máy.
+2. Mở `powerbi/Hotel_Booking_Dashboard.pbix` bằng Power BI Desktop trên Windows.
+3. Chọn Transform data → Data source settings → Change Source.
+4. Cập nhật đường dẫn đến `data/hotel_bookings_cleaned.csv` nếu cần.
+5. Chọn Close & Apply, sau đó nhấn Refresh.
+
+### 9.4. Cấu hình Python Visual
+
+Hai biểu đồ Boxplot tại trang Hành vi khách hàng được xây dựng
+bằng Python Visual, yêu cầu cài đặt Python và các thư viện:
+
+```bash
+pip install pandas numpy matplotlib seaborn
+```
+
+Các bước cấu hình:
+
+1. Chọn File → Options and settings → Options.
+2. Chọn Python scripting.
+3. Chọn đường dẫn đến môi trường Python đã cài đặt thư viện.
+4. Nhấn OK và Refresh dashboard.
+5. Kiểm tra khả năng hiển thị của hai biểu đồ Boxplot.
+
+### 9.5. Kiểm tra và đối chiếu kết quả
+
+| Chỉ số | Giá trị đối chiếu từ Notebook |
+|---|---:|
+| Tổng lượt đặt phòng | 119.390 |
+| Tổng lượt hủy phòng | 44.224 |
+| Tổng lượt không hủy | 75.166 |
+| Tỷ lệ hủy phòng | 37,04% |
+
+Sau khi Refresh, cần kiểm tra:
+
+- Sự nhất quán giữa dashboard và kết quả phân tích trong Notebook.
+- Khả năng hoạt động của các bộ lọc tương tác.
+- Khả năng hiển thị đầy đủ của các biểu đồ, đặc biệt là Python Visual.
+
+Dashboard phục vụ phân tích mô tả và hỗ trợ ra quyết định.
+Các kết quả không khẳng định mối quan hệ nhân quả.
 
 ## 10. Báo cáo và thuyết trình
 
