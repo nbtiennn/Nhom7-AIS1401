@@ -76,7 +76,7 @@ jupyter notebook
 
 Chạy theo thứ tự
 
-1. `notebooks/thu_thap_va_tien_xu_ly.ipynb` làm sạch và xuất `data/hotel_bookings_cleaned.csv` từ `data/hotel_bookings.csv`.
+1. `notebooks/A53829_Thu_thap_va_tien_xu_ly.ipynb` làm sạch và xuất `data/hotel_bookings_cleaned.csv` từ `data/hotel_bookings.csv`.
 2. `notebooks/A53556_Phan_tich.ipynb` đọc CSV sạch, trả lời 10 câu và xuất bảng vào `outputs/summary_tables/`.
 3. `notebooks/A55019_Truc_quan_hoa.ipynb` đọc CSV sạch và xuất 10 hình vào `outputs/biểu đồ/`.
 
@@ -137,7 +137,7 @@ Nếu loại 31.994 dòng trùng hoàn toàn trong CSV gốc, còn 87.396 dòng 
 
 ## 8. Power BI
 
-Nhóm chưa triển khai Power BI. Phần hướng dẫn dưới đây được giữ để tham khảo khi thực hiện.
+Nhóm đã xây dựng dashboard Power BI gồm ba trang: Tổng quan kinh doanh, Phân tích hủy phòng và Hành vi khách hàng, sử dụng dữ liệu đã được tiền xử lý bằng Python.
 
 Power BI là phần **tùy chọn** theo đề bài. Dashboard cần sử dụng dữ liệu đã xử lý bằng Python, có KPI, biểu đồ, bộ lọc tương tác và số liệu khớp notebook. Đề bài cho phép cộng tối đa 1 điểm, tổng điểm cuối cùng tối đa 10.
 
@@ -312,34 +312,38 @@ Tỷ trọng lượt hủy = DIVIDE([Số lượt hủy],
 
 **Trang 1 – Tổng quan kinh doanh**
 
-| Visual     | Trường và measure                                |
+| Visual     | Nội dung                              |
 | ---------- | ------------------------------------------------ |
-| Card       | Số lượt đặt, Số lượt hủy, Tỷ lệ hủy              |
-| Line chart | Calendar[NămTháng], Số lượt đặt, chú giải hotel  |
-| Line chart | Calendar[Mùa], Lượt TB mỗi tháng, chú giải hotel |
-| Line chart | Calendar[Mùa], ADR trung vị, chú giải hotel      |
+| Card       | Số lượt đặt, Số lượt hủy, Tỷ lệ hủy, Số lượt không hủy|
+| Line chart | Xu hướng đặt phòng theo tháng  |
+| Clustered Column Chart | Lượt đặt trung bình mỗi tháng theo mùa |
+| Line chart | ADR trung vị theo mùa và loại khách sạn      |
 
 **Trang 2 – Hủy phòng**
 
-| Visual            | Trường và measure                                      |
+| Visual            | Nội dung                                      |
 | ----------------- | ------------------------------------------------------ |
-| Clustered column  | lead_time_group, Tỷ lệ hủy, chú giải hotel             |
-| Matrix có màu nền | deposit_type theo hotel, Tỷ lệ hủy và Số lượt đặt      |
-| Clustered column  | market_segment, Tỷ trọng lượt đặt và Tỷ trọng lượt hủy |
-| Stacked column    | hotel, Đêm dự kiến, chú giải is_canceled               |
+| Clustered column  | Tỷ lệ hủy theo thời gian đặt trước             |
+| Matrix có màu nền | Tỷ lệ hủy và số lượt đặt theo loại đặt cọc      |
+| Clustered Bar Chart | Tỷ trọng lượt đặt và lượt hủy theo phân khúc thị trường |
+| Stacked Column Chart | Số đêm dự kiến theo khách sạn và trạng thái đặt phòng  |
 
 **Trang 3 – Hành vi khách**
 
-| Visual            | Trường và measure                                                          |
+| Visual            | Nội dung                                                        |
 | ----------------- | -------------------------------------------------------------------------- |
-| Bar chart         | country, số lượt Check-Out không hủy, chú giải hotel, top 10               |
-| Boxplot           | market_segment, ADR và total_nights trên hai hình riêng cho lượt không hủy |
-| Matrix có màu nền | guest_type theo previous_cancel_group, Tỷ lệ hủy                           |
-| Column chart      | total_of_special_requests, Tỷ lệ hủy                                       |
+| Clustered Bar Chart | Top 10 quốc gia có nhiều lượt hoàn tất lưu trú               |
+| Python Visual – Boxplot | Phân bố ADR theo phân khúc thị trường |
+| Python Visual – Boxplot | Phân bố số đêm dự kiến theo phân khúc thị trường|
+| Matrix | Tỷ lệ hủy và số lượt đặt theo nhóm khách và lịch sử hủy|
+| Clustered Column Chart | Tỷ lệ hủy theo số yêu cầu đặc biệt |
 
 Boxplot có thể dùng visual phù hợp trong Power BI hoặc xem hai hình đã tạo trong notebook. Để đối chiếu câu 7, giữ nguyên quy tắc lọc và kiểm tra số lượt theo phân khúc.
 
 Thêm **Slicer** cho hotel, arrival_date và mùa. Dùng **Edit interactions** để kiểm tra bộ lọc. Sắp xếp mùa theo thứ tự muốn trình bày và nhóm thời gian đặt trước theo mục 8.3. Khi so sánh nhóm ít lượt, hiển thị thêm Số lượt đặt. Số đêm của lượt hủy là số đêm dự kiến, chưa cho biết phòng có được bán lại hay không.
+
+**File dashboard:**
+[Hotel_Booking_Dashboard.pbix](powerbi/Hotel_Booking_Dashboard.pbix)
 
 ### 8.5. Kiểm tra và bàn giao
 
@@ -347,7 +351,38 @@ Thêm **Slicer** cho hotel, arrival_date và mùa. Dùng **Edit interactions** �
 - Lọc riêng City Hotel và Resort Hotel, đối chiếu tỷ lệ hủy lần lượt khoảng 41,73% và 27,76%.
 - Kiểm tra thứ tự tháng, nhóm ngày đặt trước, kiểu dữ liệu ngày và kết quả sau khi Refresh.
 - Lưu `powerbi/Hotel_Booking_Dashboard.pbix`. Nộp kèm CSV đã xử lý hoặc hướng dẫn tạo CSV và cập nhật đường dẫn ở mục 8.2.
-- Tệp .pbix cần được tạo và kiểm tra trong Power BI Desktop. Hướng dẫn này chưa xác nhận đã có dashboard .pbix.
+
+### 8.6. Cấu hình Python trong Power BI
+
+Hai biểu đồ Boxplot tại trang Hành vi khách hàng sử dụng
+Python Visual để thể hiện:
+
+- Phân bố ADR theo phân khúc khách hàng.
+- Phân bố số đêm lưu trú theo phân khúc khách hàng.
+
+#### Bước 1. Cài đặt thư viện Python
+
+```bash
+pip install pandas numpy matplotlib seaborn
+```
+
+#### Bước 2. Cấu hình Python trong Power BI Desktop
+
+- Truy cập File → Options and settings → Options.
+- Chọn Python scripting.
+- Chọn đường dẫn đến môi trường Python đã cài đặt các thư viện.
+- Nhấn OK để lưu cấu hình.
+
+#### Bước 3. Kiểm tra biểu đồ
+
+- Mở file Hotel_Booking_Dashboard.pbix.
+- Nhấn Refresh để cập nhật dữ liệu.
+- Truy cập trang Hành vi khách hàng.
+- Kiểm tra hai biểu đồ Boxplot hiển thị đầy đủ và không báo lỗi.
+
+**Lưu ý:** Hai biểu đồ Python Visual phụ thuộc vào môi trường
+Python trên máy sử dụng. Người dùng cần cấu hình đúng môi trường
+để đảm bảo khả năng tái lập dashboard.
 
 ## 9. Báo cáo và thuyết trình
 
