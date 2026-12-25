@@ -64,12 +64,20 @@ Notebook phân tích xuất bảng vào `outputs/summary_tables/`. Notebook tr�
 ### A53556 – Nguyễn Bá Tiến: Phân tích dữ liệu và README
 
 - Viết notebook phân tích, trả lời 10 câu hỏi bằng Pandas.
-- Phân tích lượt đặt theo tháng, mùa và tỷ lệ hủy theo thời gian đặt trước.
-- So sánh tỷ lệ hủy theo loại đặt cọc, tỷ trọng đặt và hủy theo phân khúc.
-- Phân tích quốc gia của lượt thực đến và ADR theo mùa, khách sạn.
-- So sánh ADR và số đêm của lượt không hủy theo phân khúc.
-- Phân tích tỷ lệ hủy theo loại khách, lịch sử hủy và số yêu cầu đặc biệt.
-- Tổng hợp số đêm dự kiến gắn với lượt hủy ở mỗi khách sạn.
+
+**10 câu hỏi phụ trách**
+
+1. Lượt đặt trung bình mỗi tháng và mùa khác nhau thế nào giữa hai khách sạn?
+2. Tỷ lệ hủy thay đổi thế nào theo thời gian đặt trước ở từng khách sạn?
+3. Tỷ lệ hủy khác nhau thế nào theo loại đặt cọc ở từng khách sạn?
+4. Phân khúc nào đóng góp nhiều lượt hủy nhất, có tương xứng với quy mô không?
+5. Khách thực đến chủ yếu từ quốc gia nào, cơ cấu hai khách sạn khác nhau ra sao?
+6. ADR biến động thế nào theo mùa và khách sạn?
+7. ADR và số đêm của lượt không hủy khác nhau thế nào giữa các phân khúc?
+8. Khách mới và quay lại hủy khác nhau thế nào khi xét lịch sử hủy?
+9. Bao nhiêu đêm dự kiến gắn với lượt hủy ở mỗi khách sạn?
+10. Tỷ lệ hủy thay đổi thế nào theo số yêu cầu đặc biệt?
+
 - Xuất 11 bảng CSV, kiểm tra số liệu và viết README.
 
 **Bàn giao** `notebooks/A53556_Phan_tich.ipynb`, `outputs/summary_tables/`, `README.md`.
